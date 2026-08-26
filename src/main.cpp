@@ -77,7 +77,6 @@ void setup() {
 // ============================================================================
 
 void test_color_palette() {
-    static uint32_t color_index = 0;
     static uint32_t last_color_change = millis();
     
     if (millis() - last_color_change > 200) {
@@ -121,7 +120,6 @@ void test_color_palette() {
         Display::drawString("COLOR PALETTE TEST", 10, 5, COLOR_WHITE, 2);
         
         last_color_change = millis();
-        color_index++;
     }
 }
 
@@ -186,7 +184,7 @@ void test_touch() {
     char status[30];
     snprintf(status, sizeof(status), "Status: %s", pt.pressed ? "TOUCHING" : "IDLE");
     Display::drawString(status, 10, 220, 
-                       pt.pressed ? COLOR_ACCENT_GREEN : COLOR_GRAY, 1);
+                       pt.pressed ? COLOR_ACCENT_CYAN : COLOR_GRAY, 1);
 }
 
 void test_animation() {
@@ -202,13 +200,13 @@ void test_animation() {
     // Animated circle moving across screen
     int x = 40 + (int)(progress * (QUYAN_WIDTH - 80));
     int y = 80;
-    int size = 10 + (int)(sin(progress * 3.14159 * 2) * 5);
+    int size = 10 + (int)(sinf(progress * 3.14159f * 2.0f) * 5.0f);
     
     Display::fillCircle(x, y, size, COLOR_ELECTRIC_PURPLE);
     Display::drawCircle(x, y, size + 3, COLOR_LIGHT_PURPLE);
     
     // Progress bar
-    int bar_w = (int)(progress * 200);
+    int bar_w = (int)(progress * 200.0f);
     Display::fillRect(20, 140, bar_w, 10, COLOR_ACCENT_CYAN);
     Display::drawRect(20, 140, 200, 10, COLOR_LIGHT_PURPLE);
     
@@ -236,7 +234,7 @@ void draw_debug_overlay() {
         
         // Free heap
         snprintf(debug_line, sizeof(debug_line), "Heap:%dKB", 
-                ESP.getFreeHeap() / 1024);
+                (int)(ESP.getFreeHeap() / 1024));
         Display::drawString(debug_line, QUYAN_WIDTH - 80, QUYAN_HEIGHT - 15, 
                            COLOR_ELECTRIC_PURPLE, 1);
         
